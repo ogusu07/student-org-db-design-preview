@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>学生団体×個人DB デザインプレビュー（ドラフト）</title>
+<style>
+:root{--ink:#1c1b2e;--mut:#6b6884;--acc:#6c4cf1;--acc2:#00b8a9;--bg:#f6f5fb;--card:#fff;--line:#e6e2f5}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--ink)}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 64px}
+.tag{display:inline-block;background:#efeaff;color:var(--acc);font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px}
+h1{font-size:32px;line-height:1.35;margin:14px 0 8px}h2{font-size:22px;margin:44px 0 6px}h3{font-size:16px;margin:0 0 6px}
+p{color:var(--mut);line-height:1.7;margin:6px 0}.lead{font-size:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card .ico{font-size:26px}.card p{font-size:14px}
+.phone{background:#14122b;border-radius:32px;padding:14px;max-width:340px;margin:0 auto}
+.screen{background:#fff;border-radius:22px;padding:20px;min-height:480px}
+.screen .bar{height:6px;width:64px;background:#ddd;border-radius:99px;margin:0 auto 18px}
+.field{border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;margin:10px 0;font-size:14px;color:var(--mut)}
+.field b{color:var(--ink)}
+.chips span{display:inline-block;background:#efeaff;color:var(--acc);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;margin:3px 2px}
+.btn{background:var(--acc);color:#fff;text-align:center;font-weight:700;border-radius:14px;padding:14px;margin-top:16px}
+.btn2{background:#eefcf9;color:#00806f;text-align:center;font-weight:700;border-radius:14px;padding:12px;margin-top:10px;font-size:14px}
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:18px}
+.step{flex:1;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.step b{color:var(--acc)}.step p{font-size:13px}
+.arrow{align-self:center;color:var(--acc);font-weight:900}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-top:16px}
+th,td{text-align:left;padding:13px 15px;font-size:14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#efeaff}td{color:#3d3a55}
+.note{background:#fff8e6;border:1px solid #f3dfae;border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.7;margin-top:18px}
+.foot{margin-top:44px;font-size:12px;color:var(--mut)}
+</style></head><body><div class="wrap">
+<span class="tag">デザインプレビュー（ドラフト）／すぎもとさん追加要望へのたたき台</span>
+<h1>登録する理由が、<br>登録した瞬間に返ってくる設計。</h1>
+<p class="lead">学生団体と個人をひとつのデータベースでつなぐサービスの、画面イメージと運用スキームの案です。ポイントは「入力させる」のではなく、登録＝自分のプロフィールカードと出会いの候補が手に入る体験にすること。</p>
+
+<h2>1. 登録するインセンティブ</h2>
+<p>入力負担が壁になる、という課題への回答。登録直後に得られるものを3つに絞りました。</p>
+<div class="grid">
+<div class="card"><div class="ico">🪪</div><h3>プロフィールカードが即発行</h3><p>登録＝自己紹介ページの完成。イベントやSNSでそのまま共有でき、名簿・自己紹介の手間が消える。</p></div>
+<div class="card"><div class="ico">🤝</div><h3>事前マッチング候補</h3><p>関心・所属が近い個人／団体を参加前に提示。「誰と話すか」を当日決めなくてよくなる。</p></div>
+<div class="card"><div class="ico">📈</div><h3>活動が資産として残る</h3><p>参加履歴・所属が個人軸で蓄積。団体が止まっても、自分のキャリア記録として残り続ける。</p></div>
+</div>
+
+<h2>2. 画面イメージ：個人登録（約3分想定）</h2>
+<div class="grid" style="align-items:start">
+<div class="phone"><div class="screen"><div class="bar"></div>
+<span class="tag">STEP 1 / 3</span>
+<h3 style="font-size:20px;margin-top:12px">あなたのカードを作ろう</h3>
+<p style="font-size:13px">必須は最小限。あとから足せます。</p>
+<div class="field"><b>名前・大学・学年</b></div>
+<div class="field">所属団体（任意・複数可）</div>
+<div class="field">関心タグを選ぶ</div>
+<div class="chips"><span>起業</span><span>マーケ</span><span>写真</span><span>教育</span><span>AI</span></div>
+<div class="field">ひとこと（任意）</div>
+<div class="btn">カードを発行する</div>
+<div class="btn2">登録すると、近い人・団体の候補が見られます</div>
+</div></div>
+<div>
+<div class="card"><h3>設計の狙い</h3><p>・必須項目を絞り、離脱を防ぐ<br>・タグ選択中心で自由記述を最小化<br>・完了画面で即「候補一覧」を見せ、価値をその場で返す<br>・団体側はメンバー紐づけで名簿が自動生成される想定</p></div>
+<div class="card" style="margin-top:16px"><h3>団体ページ（イメージ）</h3><p>活動内容／メンバー（個人カードへリンク）／参加イベント履歴／「話してみたい」ボタン。企業・イベント側は人材像タグで検索できる想定です。</p></div>
+</div></div>
+
+<h2>3. データ管理・蓄積の手法</h2>
+<div class="flow">
+<div class="step"><b>登録</b><p>個人／団体プロフィールを最小入力で作成。同意範囲（公開・検索可否）を項目ごとに選択。</p></div><div class="arrow">→</div>
+<div class="step"><b>紐づけ</b><p>所属・参加イベントを関係データとして記録。団体が止まっても個人の履歴は残る。</p></div><div class="arrow">→</div>
+<div class="step"><b>蓄積・更新</b><p>イベント参加のたびに履歴が自動で増える設計にし、更新の手間を「参加そのもの」に寄せる。</p></div><div class="arrow">→</div>
+<div class="step"><b>活用</b><p>検索／タグ／名簿生成／事前マッチング。企業へ出す範囲は本人の同意が前提。</p></div>
+</div>
+<div class="note">⚠️ 個人情報の扱いは要設計：公開範囲の初期値、削除・退会時の扱い、企業へ共有する条件は、実装前に決める必要があります（このプレビューでは未確定）。</div>
+
+<h2>4. できるだけ無料で完成させるスキーム（案）</h2>
+<table>
+<tr><th>要素</th><th>無料寄りの候補</th><th>備考</th></tr>
+<tr><td>画面（フロント）</td><td>静的サイトとして公開（GitHub Pages等）</td><td>今回のスライド草案と同じ公開方式を流用可能</td></tr>
+<tr><td>登録フォーム</td><td>既存フォームサービス／静的フォーム＋送信先</td><td>まず母数づくりはフォーム運用で十分か検証</td></tr>
+<tr><td>データ保管</td><td>スプレッドシート or DBの無料枠</td><td>無料枠の上限・条件は採用前に要確認</td></tr>
+<tr><td>認証</td><td>初期はなし／招待制リンク</td><td>本格認証は母数とニーズ確認後</td></tr>
+<tr><td>運用</td><td>スモールイベントで登録を集め、手作業で紐づけ</td><td>自動化は「手間が実際に痛くなってから」</td></tr>
+</table>
+<p>方針：いきなり作り込まず、①フォーム＋手作業で登録とマッチングが回るか検証 → ②痛い部分だけ自動化、の順。サーバー保守費を初期ゼロに寄せるための段階案です。</p>
+
+<h2>5. 次に決めること</h2>
+<div class="grid">
+<div class="card"><h3>範囲</h3><p>このプレビューで方向性が合っているか。足す／削る画面はどれか。</p></div>
+<div class="card"><h3>期限</h3><p>いつまでに、どの粒度（画面案／動く試作）が必要か。</p></div>
+<div class="card"><h3>データ項目</h3><p>ヒアリングフォーマットと項目をそろえる（12/24会議の宿題と接続）。</p></div>
+</div>
+<p class="foot">2026-12-25作成・ドラフト。数値・実績の記載なし。無料枠の条件、個人情報の取り扱いは未確認・要設計。</p>
+</div></body></html>
